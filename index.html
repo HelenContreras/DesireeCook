@@ -35,6 +35,8 @@
     .count-title{font-family:Georgia,serif;font-weight:normal;font-size:clamp(2rem,6vw,3.6rem);margin:18px 0 8px}
     .count-number{font-family:Georgia,serif;font-size:clamp(6rem,22vw,11rem);line-height:1;color:#ffe6a3;
       text-shadow:0 8px 30px #32104477;animation:pulse .9s ease-in-out infinite}
+    .count-number.is-surprise{font-size:clamp(2rem,7vw,4.4rem);white-space:nowrap;max-width:100%;
+      letter-spacing:.01em;text-align:center}
     .count-note{font-size:1rem;opacity:.9;margin-top:18px}
     @keyframes pulse{50%{transform:scale(1.09);filter:brightness(1.18)}}
     .page{position:relative;max-width:1100px;margin:auto;padding:36px 22px 60px}
@@ -185,6 +187,7 @@
         if(n>0){numberEl.textContent=n;}
         else{
           numberEl.textContent='¡SORPRESA!';
+          numberEl.classList.add('is-surprise');
           setTimeout(()=>{
             overlay.classList.add('hide');
             document.getElementById('envelopeScreen').classList.remove('hide');
